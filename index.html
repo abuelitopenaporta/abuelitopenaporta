@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abuelito Pé na Porta | Notícias, Comentários, Podcasts e Videocasts</title>
+
+    <!-- Favicon (.ico e fallback PNG) -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" href="abuelito_pe_na_porta.png">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0B132B',
+                            card: '#1C2541',
+                            accent: '#F77F00',
+                            gold: '#FCBF49',
+                            light: '#F8F9FA',
+                            gray: '#8D99AE'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome for Social Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0B132B; color: #F8F9FA; }
+        .glass-panel { background: rgba(28, 37, 65, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .hero-glow { background: radial-gradient(circle at 50% 20%, rgba(247, 127, 0, 0.15) 0%, transparent 60%); }
+    </style>
+</head>
+<body class="bg-brand-dark text-brand-light min-h-screen flex flex-col selection:bg-brand-accent selection:text-white">
+
+    <!-- Header / Menu Fixo -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-panel border-b border-white/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logotipo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <img
+                    src="abuelito_pe_na_porta.png"
+                    alt="Abuelito Pé na Porta"
+                    class="w-12 h-12 rounded-full object-cover border-2 border-brand-accent shadow-lg shadow-brand-accent/30 group-hover:scale-105 transition-transform"
+                >
+                <div>
+                    <span class="text-xl sm:text-2xl font-black tracking-tight text-white block">Abuelito</span>
+                    <span class="text-xs font-semibold tracking-widest uppercase text-brand-accent block -mt-1">Pé na Porta</span>
+                </div>
+            </a>
+
+            <!-- Navegação Desktop -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-brand-gray">
+                <a href="#noticias" class="hover:text-brand-gold transition-colors">Notícias & Artigos</a>
+                <a href="#multimidia" class="hover:text-brand-gold transition-colors">Podcasts & Vídeos</a>
+                <a href="#substack" class="hover:text-brand-gold transition-colors">Assinatura Substack</a>
+                <a href="#contato" class="hover:text-brand-gold transition-colors">Redes Sociais</a>
+            </nav>
+
+            <!-- CTA Substack Topo -->
+            <div class="hidden lg:flex items-center gap-4">
+                <a href="https://abuelitopenaporta.substack.com/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-brand-accent hover:bg-orange-600 text-white font-semibold text-sm shadow-lg shadow-brand-accent/20 transition-all hover:scale-105">
+                    <i class="fa-solid fa-envelope-open-text mr-2"></i> Assinar Grátis
+                </a>
+            </div>
+
+            <!-- Botão Menu Mobile -->
+            <button id="menu-btn" class="md:hidden text-white text-2xl focus:outline-none p-2">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden glass-panel border-t border-white/10 px-6 py-6 space-y-4">
+            <a href="#noticias" class="block text-lg font-medium text-white hover:text-brand-gold">Notícias & Artigos</a>
+            <a href="#multimidia" class="block text-lg font-medium text-white hover:text-brand-gold">Podcasts & Vídeos</a>
+            <a href="#substack" class="block text-lg font-medium text-white hover:text-brand-gold">Assinatura Substack</a>
+            <a href="#contato" class="block text-lg font-medium text-white hover:text-brand-gold">Redes Sociais</a>
+            <div class="pt-4 border-t border-white/10">
+                <a href="#substack" class="block text-center w-full py-3 rounded-xl bg-brand-accent text-white font-bold shadow-md">
+                    Assinar no Substack
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden hero-glow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-card border border-brand-accent/30 text-brand-gold text-xs font-semibold tracking-wide uppercase">
+                        <i class="fa-solid fa-bolt text-brand-accent"></i> Opinião sem filtro, sem rodeios
+                    </div>
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-tight">
+                        Chegando <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-brand-gold">Pé na Porta</span> com verdades!
+                    </h1>
+                    <p class="text-lg sm:text-xl text-brand-gray max-w-2xl mx-auto lg:mx-0">
+                        Comentários contundentes, análises profundas, podcasts polêmicos e videocasts imperdíveis direto da mente e experiência do Abuelito.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#multimidia" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-brand-accent to-orange-600 text-white font-bold shadow-xl shadow-brand-accent/30 hover:scale-105 transition-all text-center">
+                            <i class="fa-solid fa-play mr-2"></i> Ouvir Último Podcast
+                        </a>
+                        <a href="#noticias" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-brand-card hover:bg-white/10 border border-white/10 text-white font-bold transition-all text-center">
+                            Ler Comentários
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Avatar / Logotipo Hero -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-72 h-72 sm:w-96 sm:h-96 rounded-3xl bg-gradient-to-b from-brand-card to-brand-dark p-2 border-2 border-brand-accent/40 shadow-2xl group">
+                        <div class="absolute inset-0 rounded-3xl bg-brand-accent/10 filter blur-xl group-hover:bg-brand-accent/20 transition-all"></div>
+                        <div class="relative w-full h-full rounded-2xl overflow-hidden flex flex-col items-center justify-center bg-brand-dark border border-white/5">
+                            <img
+                                src="abuelito_pe_na_porta.png"
+                                alt="Capa e logotipo do podcast Abuelito Pé na Porta"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Destaque / Últimas Postagens (Notícias e Comentários) -->
+    <section id="noticias" class="py-20 bg-brand-dark/50 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-brand-accent font-bold uppercase tracking-widest text-sm block mb-2">Editorial</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Notícias & Comentários Recentes</h2>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <span class="text-brand-gray text-sm">Atualizações diárias direto no seu feed</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <article class="glass-panel rounded-2xl overflow-hidden hover:border-brand-accent/50 transition-all duration-300 flex flex-col group">
+                    <div class="h-48 overflow-hidden relative bg-brand-card">
+                        <img src="https://placehold.co/600x400/1C2541/F77F00?text=Cenário+Político" alt="Notícia 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-brand-accent text-white text-xs font-bold uppercase">Análise</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 text-xs text-brand-gray mb-3">
+                                <i class="fa-regular fa-calendar"></i> 24 de Setembro, 2026
+                                <span>•</span>
+                                <i class="fa-regular fa-clock"></i> 4 min leitura
+                            </div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-brand-gold transition-colors mb-3">
+                                Os bastidores da economia que ninguém ousa comentar abertamente
+                            </h3>
+                            <p class="text-brand-gray text-sm line-clamp-3">
+                                Uma visão crua e direta sobre os rumos financeiros globais e locais, sem tecnicismos entediantes, apenas a realidade nua e crua.
+                            </p>
+                        </div>
+                        <div class="pt-6 mt-6 border-t border-white/5 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-brand-accent">Por Abuelito</span>
+                            <button onclick="openArticleModal('Os bastidores da economia que ninguém ousa comentar abertamente', 'Conteúdo completo da análise econômica exclusiva do Abuelito Pé na Porta. Aqui detalhamos todos os pontos críticos, desdobramentos de mercado e o impacto direto no bolso do cidadão comum...')" class="text-sm font-bold text-white hover:text-brand-gold flex items-center gap-1">
+                                Ler Artigo <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="glass-panel rounded-2xl overflow-hidden hover:border-brand-accent/50 transition-all duration-300 flex flex-col group">
+                    <div class="h-48 overflow-hidden relative bg-brand-card">
+                        <img src="https://placehold.co/600x400/1C2541/FCBF49?text=Sociedade+Moderna" alt="Notícia 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-brand-gold text-brand-dark text-xs font-bold uppercase">Comentário</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 text-xs text-brand-gray mb-3">
+                                <i class="fa-regular fa-calendar"></i> 22 de Setembro, 2026
+                                <span>•</span>
+                                <i class="fa-regular fa-clock"></i> 6 min leitura
+                            </div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-brand-gold transition-colors mb-3">
+                                A ditadura do politicamente correto e o fim do bom senso
+                            </h3>
+                            <p class="text-brand-gray text-sm line-clamp-3">
+                                Até quando vamos aceitar o cerceamento da liberdade de expressão em nome de uma narrativa superficial? O avô veio dar o papo reto.
+                            </p>
+                        </div>
+                        <div class="pt-6 mt-6 border-t border-white/5 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-brand-accent">Por Abuelito</span>
+                            <button onclick="openArticleModal('A ditadura do politicamente correto e o fim do bom senso', 'Artigo profundo discutindo as barreiras impostas ao debate público na atualidade e por que precisamos resgatar o pensamento crítico sem medo do cancelamento digital...')" class="text-sm font-bold text-white hover:text-brand-gold flex items-center gap-1">
+                                Ler Artigo <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="glass-panel rounded-2xl overflow-hidden hover:border-brand-accent/50 transition-all duration-300 flex flex-col group">
+                    <div class="h-48 overflow-hidden relative bg-brand-card">
+                        <img src="https://placehold.co/600x400/1C2541/0B132B?text=Tecnologia+e+Futuro" alt="Notícia 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-bold uppercase">Tecnologia</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 text-xs text-brand-gray mb-3">
+                                <i class="fa-regular fa-calendar"></i> 20 de Setembro, 2026
+                                <span>•</span>
+                                <i class="fa-regular fa-clock"></i> 5 min leitura
+                            </div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-brand-gold transition-colors mb-3">
+                                Inteligência Artificial: O robô vai mesmo roubar o seu emprego?
+                            </h3>
+                            <p class="text-brand-gray text-sm line-clamp-3">
+                                Análise realista sobre a revolução tecnológica em curso e como se preparar para não ficar para trás na corrida profissional.
+                            </p>
+                        </div>
+                        <div class="pt-6 mt-6 border-t border-white/5 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-brand-accent">Por Abuelito</span>
+                            <button onclick="openArticleModal('Inteligência Artificial: O robô vai mesmo roubar o seu emprego?', 'Análise detalhada sobre o avanço da IA generativa, automação e quais habilidades humanas se tornarão insubstituíveis nos próximos anos...')" class="text-sm font-bold text-white hover:text-brand-gold flex items-center gap-1">
+                                Ler Artigo <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Multimídia (Podcast e Videocast) -->
+    <section id="multimidia" class="py-20 bg-brand-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-accent font-bold uppercase tracking-widest text-sm block mb-2">Conteúdo em Áudio e Vídeo</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white mb-4">Podcasts & Videocasts</h2>
+                <p class="text-brand-gray text-lg">Ouça ou assista aos episódios mais recentes onde o Abuelito abre a porta e bota os pingos nos is.</p>
+            </div>
+
+            <div class="glass-panel rounded-3xl p-6 sm:p-10 mb-12 border-brand-accent/30 shadow-2xl relative overflow-hidden">
+                <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-brand-accent/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5 relative rounded-2xl overflow-hidden aspect-video bg-brand-card flex items-center justify-center group shadow-xl">
+                        <img src="/assets/abuelito-pe-na-porta.png" alt="Episódio 42" class="w-full h-full object-cover opacity-50">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-transparent to-transparent flex items-end p-6">
+                            <div>
+                                <span class="px-2.5 py-1 rounded bg-brand-accent text-white text-xs font-bold mb-2 inline-block">Episódio #42</span>
+                                <h4 class="text-white font-bold text-lg">A Verdade Sobre o Sistema</h4>
+                            </div>
+                        </div>
+                        <button onclick="playPodcast('Episódio #42: A Verdade Sobre o Sistema')" class="absolute w-16 h-16 rounded-full bg-brand-accent text-white flex items-center justify-center text-xl shadow-xl group-hover:scale-110 transition-transform">
+                            <i id="main-play-icon" class="fa-solid fa-play ml-1"></i>
+                        </button>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 rounded-full bg-brand-card text-brand-gold text-xs font-bold border border-white/10">Videocast / Podcast</span>
+                            <span class="text-brand-gray text-sm"><i class="fa-regular fa-clock mr-1"></i> 58 min</span>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-white">Episódio #42 – Mandando a Real com Convidado Especial</h3>
+                        <p class="text-brand-gray text-base leading-relaxed">
+                            Neste episódio imperdível, debatemos os rumos da política internacional, as armadilhas do sistema financeiro e respondemos às perguntas enviadas pelos assinantes do Substack.
+                        </p>
+
+                        <div class="space-y-3 pt-2">
+                            <div class="flex justify-between text-xs text-brand-gray font-medium">
+                                <span id="current-time">00:00</span>
+                                <span id="total-duration">58:20</span>
+                            </div>
+                            <div class="w-full bg-brand-card h-2.5 rounded-full overflow-hidden cursor-pointer" onclick="seekAudio(event)">
+                                <div id="progress-bar" class="bg-gradient-to-r from-brand-accent to-brand-gold h-full w-1/4 transition-all"></div>
+                            </div>
+                            <div class="flex items-center justify-between pt-2">
+                                <div class="flex items-center gap-4">
+                                    <button onclick="togglePlayPause()" id="play-pause-btn" class="w-12 h-12 rounded-full bg-brand-accent hover:bg-orange-600 text-white flex items-center justify-center shadow-lg transition-transform hover:scale-105">
+                                        <i class="fa-solid fa-play" id="btn-icon"></i>
+                                    </button>
+                                    <button onclick="restartAudio()" class="text-brand-gray hover:text-white transition-colors" title="Reiniciar">
+                                        <i class="fa-solid fa-rotate-left text-lg"></i>
+                                    </button>
+                                </div>
+                                <div class="flex items-center gap-3 text-brand-gray">
+                                    <i class="fa-solid fa-volume-high"></i>
+                                    <input type="range" min="0" max="100" value="80" class="w-20 accent-brand-accent cursor-pointer">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-bold text-white mb-6">Episódios Anteriores</h3>
+            <div class="space-y-4">
+                <div class="glass-panel p-5 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:border-brand-accent/40 transition-all">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-xl bg-brand-card flex items-center justify-center text-brand-accent text-xl font-bold shrink-0 border border-white/5">
+                            <i class="fa-solid fa-microphone"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-brand-accent font-semibold block mb-1">Episódio #41 • 17 de Setembro</span>
+                            <h4 class="text-lg font-bold text-white">Por que o otimismo cego destrói nações</h4>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+                        <span class="text-xs text-brand-gray hidden md:inline">45 min</span>
+                        <button onclick="playPodcast('Episódio #41: Por que o otimismo cego destrói nações')" class="px-5 py-2.5 rounded-xl bg-brand-card hover:bg-brand-accent text-white font-semibold text-sm transition-colors flex items-center gap-2 w-full sm:w-auto justify-center">
+                            <i class="fa-solid fa-play"></i> Ouvir Agora
+                        </button>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-5 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:border-brand-accent/40 transition-all">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-xl bg-brand-card flex items-center justify-center text-brand-accent text-xl font-bold shrink-0 border border-white/5">
+                            <i class="fa-solid fa-video"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-brand-accent font-semibold block mb-1">Episódio #40 • 10 de Setembro</span>
+                            <h4 class="text-lg font-bold text-white">A grande farsa dos investimentos milagrosos</h4>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+                        <span class="text-xs text-brand-gray hidden md:inline">52 min</span>
+                        <button onclick="playPodcast('Episódio #40: A grande farsa dos investimentos milagrosos')" class="px-5 py-2.5 rounded-xl bg-brand-card hover:bg-brand-accent text-white font-semibold text-sm transition-colors flex items-center gap-2 w-full sm:w-auto justify-center">
+                            <i class="fa-solid fa-play"></i> Ouvir Agora
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Assinatura e Fidelização (Substack) -->
+    <section id="substack" class="py-20 relative overflow-hidden bg-gradient-to-b from-brand-dark to-brand-card border-t border-white/5">
+    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#F77F00_1px,transparent_1px)] [background-size:16px_16px]"></div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <div class="w-16 h-16 rounded-2xl bg-brand-accent/20 text-brand-accent border border-brand-accent/40 flex items-center justify-center mx-auto mb-6 text-2xl shadow-xl">
+            <i class="fa-solid fa-envelope-open-text"></i>
+        </div>
+        <span class="text-brand-accent font-bold uppercase tracking-widest text-sm block mb-2">Comunidade Exclusiva</span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-white mb-6">Fidelize-se com o Abuelito no Substack</h2>
+        <p class="text-brand-gray text-lg max-w-2xl mx-auto mb-8">
+            Receba artigos exclusivos, bastidores dos podcasts, debates antecipados e faça parte do clube seleto de leitores que não aceitam ser manipulados.
+        </p>
+        
+        <!-- Alterado aqui: adicionado justify-center e removido hidden lg:flex para aparecer em todas as telas -->
+        <div class="flex justify-center items-center gap-4">
+            <a href="https://abuelitopenaporta.substack.com/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-brand-accent hover:bg-orange-600 text-white font-semibold text-sm shadow-lg shadow-brand-accent/20 transition-all hover:scale-105">
+                <i class="fa-solid fa-envelope-open-text mr-2"></i> Assinar Grátis
+            </a>
+        </div>
+        
+        <p class="text-xs text-brand-gray mt-4">Sem spam. Apenas conteúdo de primeira direto na sua caixa de entrada.</p>
+    </div>
+    </section>
+
+
+    <!-- Rodapé com Redes Sociais -->
+    <section id="contato"></section>
+    <footer class="bg-brand-dark border-t border-white/10 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <!-- Coluna Sobre -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <img
+                            src="abuelito_pe_na_porta.png"
+                            alt="Abuelito Pé na Porta"
+                            class="w-10 h-10 rounded-full object-cover border border-brand-accent"
+                        >
+                        <span class="text-xl font-black text-white">Abuelito Pé na Porta</span>
+                    </div>
+                    <p class="text-brand-gray text-sm leading-relaxed">
+                        O portal definitivo de notícias, comentários ácidos e multimídia para quem quer ouvir a verdade sem rodeios.
+                    </p>
+                </div>
+
+                <!-- Coluna Links Rápidos -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">Navegação</h4>
+                    <ul class="space-y-2.5 text-sm text-brand-gray">
+                        <li><a href="#noticias" class="hover:text-brand-gold transition-colors">Notícias e Artigos</a></li>
+                        <li><a href="#multimidia" class="hover:text-brand-gold transition-colors">Podcasts e Videocasts</a></li>
+                        <li><a href="#substack" class="hover:text-brand-gold transition-colors">Assinatura Substack</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna Redes Sociais -->
+                <div class="lg:col-span-2">
+                    <h4 class="text-white font-bold text-base mb-4">Conecte-se com o Abuelito</h4>
+                    <p class="text-brand-gray text-sm mb-4">Siga nas redes sociais para interagir, assistir transmissões ao vivo e acompanhar os cortes:</p>
+                    <div class="flex flex-wrap gap-3">
+                        <!-- YouTube -->
+                        <a href="https://youtube.com/@abuelitopenaporta" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-xl bg-brand-card hover:bg-red-600 text-white flex items-center justify-center text-lg shadow-md transition-all hover:scale-110" title="YouTube" aria-label="YouTube">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                        <!-- Spotify -->
+                        <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-xl bg-brand-card hover:bg-emerald-500 text-white flex items-center justify-center text-lg shadow-md transition-all hover:scale-110" title="Spotify" aria-label="Spotify">
+                            <i class="fa-brands fa-spotify"></i>
+                        </a>
+                        <!-- Instagram -->
+                        <a href="https://instagram.com/abuelitopenaporta" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-xl bg-brand-card hover:bg-pink-600 text-white flex items-center justify-center text-lg shadow-md transition-all hover:scale-110" title="Instagram" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <!-- Facebook -->
+                        <a href="https://facebook.com/abuelitopenaporta" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-xl bg-brand-card hover:bg-blue-600 text-white flex items-center justify-center text-lg shadow-md transition-all hover:scale-110" title="Facebook" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <!-- WhatsApp -->
+                        <a href="https://whatsapp.com/channel/0029VbALjGt1SWst81AhiI2h" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-xl bg-brand-card hover:bg-emerald-600 text-white flex items-center justify-center text-lg shadow-md transition-all hover:scale-110" title="WhatsApp" aria-label="WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                        <!-- Telegram -->
+                        <a href="https://t.me/abuelitopenaporta" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-xl bg-brand-card hover:bg-sky-500 text-white flex items-center justify-center text-lg shadow-md transition-all hover:scale-110" title="Telegram" aria-label="Telegram">
+                            <i class="fa-brands fa-telegram"></i>
+                        </a>
+                        <!-- X (SVG inline para compatibilidade garantida) -->
+                        <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-xl bg-brand-card hover:bg-black text-white flex items-center justify-center shadow-md transition-all hover:scale-110" title="X" aria-label="X">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-xs text-brand-gray">
+                <p>&copy; 2026 Abuelito Pé na Porta. Todos os direitos reservados.</p>
+                <p class="mt-2 sm:mt-0">www.abuelitopenaporta.com.br</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Notícia / Artigo Completo -->
+    <div id="article-modal" class="fixed inset-0 z-50 hidden bg-brand-dark/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-panel rounded-3xl max-w-2xl w-full p-6 sm:p-8 border-brand-accent/30 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeArticleModal()" class="absolute top-6 right-6 text-brand-gray hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span id="modal-category" class="px-3 py-1 rounded-full bg-brand-accent text-white text-xs font-bold uppercase inline-block mb-3">Artigo</span>
+            <h3 id="modal-title" class="text-2xl sm:text-3xl font-bold text-white mb-4">Título do Artigo</h3>
+            <div class="text-brand-gray text-base leading-relaxed space-y-4" id="modal-content"></div>
+            <div class="mt-8 pt-6 border-t border-white/10 flex justify-end">
+                <button onclick="closeArticleModal()" class="px-6 py-2.5 rounded-xl bg-brand-card hover:bg-white/10 text-white font-bold text-sm">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Alerta / Sucesso Substack -->
+    <div id="alert-modal" class="fixed inset-0 z-50 hidden bg-brand-dark/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-panel rounded-3xl max-w-md w-full p-6 text-center border-brand-accent/30">
+            <div class="w-16 h-16 rounded-full bg-brand-accent/20 text-brand-accent flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 id="alert-title" class="text-xl font-bold text-white mb-2">Sucesso!</h3>
+            <p id="alert-message" class="text-brand-gray text-sm mb-6">Sua inscrição foi realizada com sucesso no Substack do Abuelito.</p>
+            <button onclick="closeAlertModal()" class="w-full py-3 rounded-xl bg-brand-accent hover:bg-orange-600 text-white font-bold text-sm">
+                Entendido
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        let isPlaying = false;
+        let audioInterval = null;
+        let currentProgress = 25;
+
+        function togglePlayPause() {
+            isPlaying = !isPlaying;
+            const btnIcon = document.getElementById('btn-icon');
+            const mainPlayIcon = document.getElementById('main-play-icon');
+
+            if (isPlaying) {
+                btnIcon.className = 'fa-solid fa-pause';
+                mainPlayIcon.className = 'fa-solid fa-pause ml-0';
+                startProgressSimulation();
+            } else {
+                btnIcon.className = 'fa-solid fa-play';
+                mainPlayIcon.className = 'fa-solid fa-play ml-1';
+                clearInterval(audioInterval);
+            }
+        }
+
+        function playPodcast(title) {
+            isPlaying = true;
+            document.getElementById('btn-icon').className = 'fa-solid fa-pause';
+            document.getElementById('main-play-icon').className = 'fa-solid fa-pause ml-0';
+            currentProgress = 0;
+            startProgressSimulation();
+            showAlert('Tocando Agora', `Carregando episódio: "${title}". Prepare os fones!`);
+        }
+
+        function restartAudio() {
+            currentProgress = 0;
+            document.getElementById('progress-bar').style.width = '0%';
+            document.getElementById('current-time').innerText = '00:00';
+        }
+
+        function startProgressSimulation() {
+            clearInterval(audioInterval);
+            audioInterval = setInterval(() => {
+                if (currentProgress < 100) {
+                    currentProgress += 0.5;
+                    document.getElementById('progress-bar').style.width = currentProgress + '%';
+
+                    const totalSeconds = 58 * 60 + 20;
+                    const currentSeconds = Math.floor((currentProgress / 100) * totalSeconds);
+                    const mins = Math.floor(currentSeconds / 60);
+                    const secs = currentSeconds % 60;
+                    document.getElementById('current-time').innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                } else {
+                    isPlaying = false;
+                    document.getElementById('btn-icon').className = 'fa-solid fa-play';
+                    document.getElementById('main-play-icon').className = 'fa-solid fa-play ml-1';
+                    clearInterval(audioInterval);
+                }
+            }, 1000);
+        }
+
+        function seekAudio(event) {
+            const rect = event.currentTarget.getBoundingClientRect();
+            const clickX = event.clientX - rect.left;
+            const width = rect.width;
+            currentProgress = (clickX / width) * 100;
+            document.getElementById('progress-bar').style.width = currentProgress + '%';
+        }
+
+        function openArticleModal(title, content) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-content').innerHTML = `
+                <p>${content}</p>
+                <p>O Abuelito não poupa palavras ao analisar este cenário. Acompanhe os desdobramentos nas próximas edições exclusivas para assinantes do Substack e em nossos videocasts semanais.</p>
+            `;
+            document.getElementById('article-modal').classList.remove('hidden');
+        }
+
+        function closeArticleModal() {
+            document.getElementById('article-modal').classList.add('hidden');
+        }
+
+        function showAlert(title, message) {
+            document.getElementById('alert-title').innerText = title;
+            document.getElementById('alert-message').innerText = message;
+            document.getElementById('alert-modal').classList.remove('hidden');
+        }
+
+        function closeAlertModal() {
+            document.getElementById('alert-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
